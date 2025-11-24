@@ -1,0 +1,24 @@
+<!ELEMENT hibernate-mapping (class|subclass|joined-subclass|union-subclass|import|typedef|filter-def|fetch-profile|database-object|resultset|query|sql-query)*>
+<!ELEMENT class (id?, composite-id?, property*, version?, many-to-one*, one-to-one*, component?, dynamic-component?, any?, map*, set*, list*, bag*, array*, primitive-array*, join*, subclass*, joined-subclass*, union-subclass*, loader?, sql-insert?, sql-update?, sql-delete?, filter*, fetch-profile*, database-object*, synchronize*, query*, sql-query*)>
+<!ELEMENT id (column?, generator?)>
+<!ELEMENT generator EMPTY>
+<!ELEMENT property EMPTY>
+<!ATTLIST hibernate-mapping
+    schema CDATA #IMPLIED
+    catalog CDATA #IMPLIED
+    default-cascade CDATA #IMPLIED
+    default-access CDATA #IMPLIED
+    default-lazy (true|false) "true"
+    auto-import (true|false) "true"
+    package CDATA #IMPLIED>
+<!ATTLIST class
+    name CDATA #REQUIRED
+    table CDATA #IMPLIED>
+<!ATTLIST id
+    name CDATA #REQUIRED
+    column CDATA #IMPLIED>
+<!ATTLIST generator
+    class CDATA #REQUIRED>
+<!ATTLIST property
+    name CDATA #REQUIRED
+    column CDATA #IMPLIED>
